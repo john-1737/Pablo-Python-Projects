@@ -23,8 +23,7 @@ def help():
 This program draws diamonds of various sizes and colors.
 Inspired by Al Sweigart's Diamonds.'''), text='About')
     
-    n.add(Label(n, text='''
-The Add Diamond at Top button adds a diamond at the top of the diamonds.
+    n.add(Label(n, text='''The Add Diamond at Top button adds a diamond at the top of the diamonds.
 The Add Diamond at Bottom button adds a diamond at the bottom of the diamonds.
 The Help button opens the help menu.
                 

@@ -184,13 +184,13 @@ def finish_preferences():
     else:
         colorization2.itemconfig(21, state='normal')
     if not readout_var2.get():
-        results.column('#0', width=200, stretch=0)
+        results.column('#0', width=990, stretch=0)
         results.column('Symbol', width=0, stretch=0)
         results.column('Atomic Number', width=0, stretch=0)
     else:
-        results.column('#0', width=200, stretch=0)
-        results.column('Symbol', width=200, stretch=0)
-        results.column('Atomic Number', width=200, stretch=0)
+        results.column('#0', width=330, stretch=0)
+        results.column('Symbol', width=330, stretch=0)
+        results.column('Atomic Number', width=330, stretch=0)
     if response_var.get() == 'After Submit button click':
         select_tableb.grid()
     else:
@@ -234,8 +234,7 @@ def update_search(*args):
             results.tag_configure(int(j), background=colors[int(j)])
 
 def select_search(evt=None):
-    for i in range(5000000):
-        print('', end='')
+    results.focus()
     if results.focus() == '':
         return
     for i in info.get_children():
@@ -308,14 +307,15 @@ for line in elements:
     ELEMENTS[line[1]] = element  # Map the symbol to the element.
 
 root = Tk()
-root.config(background='systemWindowHeaderBackground')
 root.title('Periodic Table of the Elements')
-n = Notebook(root)
-table_frame = Frame(root)
-search_frame = Frame(root)
+f = Frame(root)
+f.grid(sticky='nwes')
+n = Notebook(f)
+table_frame = Frame(f)
+search_frame = Frame(f)
 n.add(table_frame, text='Table')
 n.add(search_frame, text='Search')
-n.pack()
+n.grid(column=0, row=0, columnspan=2)
 color_var = BooleanVar(value=True)
 color_var2 = BooleanVar(value=False)
 readout_var = BooleanVar(value=True)
@@ -366,21 +366,24 @@ for i, j in enumerate(category_names):
     colorization.create_text((i*50) + 25, 12.5, text=copy(j).replace(' ', '\n'), font=('Helvetica', 10))
 colorization.create_rectangle(0, 0, 510, 35, fill='gray90', outline='gray90', state='hidden')
 colorization2 = Canvas(search_frame, width=500, height=25)
-colorization2.grid(column=0, row=7, columnspan=10)
+colorization2.grid(column=0, row=8, columnspan=10)
 for i, j in enumerate(category_names):
     colorization2.create_rectangle(i*50, 0, (i*50)+50, 25, fill=colors[copy(i)])
     colorization2.create_text((i*50) + 25, 12.5, text=copy(j).replace(' ', '\n'), font=('Helvetica', 10))
 colorization2.create_rectangle(0, 0, 510, 35, fill='gray90', outline='gray90', state='normal')
 Label(table_frame, text='Select an element to see more information about it.').grid(column=2, row=1, columnspan=16)
-info = Treeview(root, height=13, columns=('x'))
-info.column('x', width=700)
-info.pack()
+info = Treeview(f, height=12, columns=('x'))
+info.column('x', width=850)
+info.grid(column=0, row=1, sticky='nsew')
+info_scrollbar = Scrollbar(f, orient='vertical', command=info.yview)
+info['yscrollcommand'] = info_scrollbar.set
+info_scrollbar.grid(column=1, row=1, sticky='ns')
 Label(search_frame, text='Search element names, symbols, and atomic numbers:').grid(column=0, row=0, columnspan=10, sticky='ew')
 search_var = StringVar()
 search_var.trace_add('write', update_search)
 filter_vars = [BooleanVar(value=True) for i in range(10)]
 Entry(search_frame, textvariable=search_var).grid(column=0, row=1, columnspan=10, sticky='ew')
-Label(search_frame, text='Filter By:').grid(column=0, row=2, columnspan=10, sticky='ew')
+Label(search_frame, text='Include:').grid(column=0, row=2, columnspan=10, sticky='ew') #originally Filter By:
 for i in range(10):
     Checkbutton(search_frame, text=category_names[i], command=update_search, variable=filter_vars[i], onvalue=True, offvalue=False).grid(column=i, row=3)
 Button(search_frame, text='Select All', command=select_all_filter).grid(column=0, row=4)
@@ -388,22 +391,25 @@ Button(search_frame, text='Deselect All', command=deselect_all_filter).grid(colu
 sort_var = StringVar(value='Atomic Number')
 sort_options = ('Atomic Number', 'Element Name', 'Element Symbol')
 sort_values = ('Atomic Number', 'Element', 'Symbol')
-Label(search_frame, text='Sort By:').grid(column=1, row=5, columnspan=2, sticky='e')
+Label(search_frame, text='Sort By:').grid(column=0, row=5, columnspan=10, sticky='ew')
 for i in range(3):
-    Radiobutton(search_frame, text=sort_options[i], value=sort_values[i], variable=sort_var, command=update_search).grid(column=3+(i*2), row=5, columnspan=2)
+    Radiobutton(search_frame, text=sort_options[i], value=sort_values[i], variable=sort_var, command=update_search).grid(column=i, row=6)
 result_frame = Frame(search_frame)
 results = Treeview(result_frame, columns=('Symbol', 'Atomic Number'), height=20)
-results.grid(column=0, row=0)
-results.column('#0', width=200, stretch=0)
-results.column('Symbol', width=200, stretch=0)
-results.column('Atomic Number', width=200, stretch=0)
+results.grid(column=0, row=0, sticky='ew')
+results.column('#0', width=330, stretch=0)
+results.column('Symbol', width=330, stretch=0)
+results.column('Atomic Number', width=330, stretch=0)
+results.heading('#0', text='Element Name')
+results.heading('Symbol', text='Element Symbol')
+results.heading('Atomic Number', text='Atomic Number')
 sbar = Scrollbar(result_frame, orient='vertical', command=results.yview)
 sbar.grid(column=1, row=0, sticky='ns')
 results['yscrollcommand'] = sbar.set
-result_frame.grid(column=0, row=6, columnspan=10, sticky='ew')
-Label(search_frame, text='Select an element in the tree to see more information about it.').grid(column=0, row=7, columnspan=10, sticky='ew')
+result_frame.grid(column=0, row=7, columnspan=10, sticky='ew')
+Label(search_frame, text='Select an element in the tree to see more information about it.').grid(column=0, row=9, columnspan=10, sticky='ew')
 select_searchb = Button(search_frame, text='Select', command=select_search, default='active')
-select_searchb.grid(column=3, row=8, columnspan=2, sticky='ew')
+select_searchb.grid(column=3, row=10, columnspan=2, sticky='ew')
 select_tableb = Button(table_frame, text='Select', command=select_table, default='active')
 select_tableb.grid(column=8, row=11, columnspan=2, sticky='ew')
 select_tableb.grid_remove()

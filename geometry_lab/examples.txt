@@ -1,0 +1,9 @@
+Chapter 1: Copy a Segment
+c.create_text(2, 0, text='Use your compass to find a point Y on k such that\nAB = XY.', anchor='nw')
+c.create_line((50, 225, 250, 275), width=1, fill='black', tags=('line',))
+c.create_oval((148, 248, 152, 252), width=1, fill='green', tags=('point',), outline='green')
+c.create_line((250, 100, 200, 150), width=1, fill='black', tags=('line',))
+c.create_oval((248, 98, 252, 102), width=1, fill='green', tags=('point',), outline='green')
+c.create_oval((198, 148, 202, 152), width=1, fill='green', tags=('point',), outline='green')
+
+c.create_text(2, 0, text='(a) Use straightedge and compass to construct a\nline segment that has length AB + MN.\n\n(b) Construct a line segment that has length AB -\nMN.', anchor='nw')

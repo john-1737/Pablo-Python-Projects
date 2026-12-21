@@ -136,6 +136,8 @@ class game:
         self.dd_button.grid(column=2, row=0)
         if self.money - self.bet == 0:
             self.dd_button.state(['disabled'])
+        else:
+            self.dd_button.state(['!disabled'])
 
         # Handle the player actions:
     def double_down(self):

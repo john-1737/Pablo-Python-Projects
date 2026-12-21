@@ -1,5 +1,5 @@
 from tkinter import Tk, Canvas, filedialog, IntVar
-from tkinter.ttk import Button, Label, LabeledScale, Frame
+from tkinter.ttk import Button, Label, Scale, Frame
 import re
 from PIL import Image
 
@@ -110,8 +110,8 @@ Label(start_frame, width=SIZE*9).grid(column=0, row=0, columnspan=4)
 Button(start_frame, text='❎ Clear', command=clear).grid(column=0, row=0, rowspan=2)
 Button(start_frame, text='⏹️ Stop', command=stop).grid(column=1, row=0, rowspan=2)
 fps = IntVar(value=1)
-scale = LabeledScale(start_frame, from_=1, to=60, variable=fps)
-scale.scale.configure(length=SIZE*40)
+scale = Scale(start_frame, from_=1, to=60, variable=fps)
+scale.configure(length=SIZE*40)
 scale.grid(column=2, row=1, columnspan=2)
 Label(start_frame, text='Frames per second:').grid(column=2, row=0, columnspan=2)
 draw_cells()

@@ -1,0 +1,23 @@
+h1 { color : black;
+font-family: arial;
+}
+p { font-family: arial;}
+h2 { font-family: arial;}
+table {background-color:aqua;}
+th {font-family: arial;font-weight: bold;border:1px solid black;}
+td {font-family: arial;border:1px solid black;}
+.textbox{border: 1px solid black;}
+.float-left{float: left; padding-right:1rem}
+.float-right{float: right; padding-left:1rem}
+.display2000{
+    width: 184px;
+    height: 60px;
+    padding: 2px;
+    background-color: #222222;
+    border: 10px solid #111111;
+    p {
+    font-size: 13px;
+    font-family: monaco;
+    color: #ff0800;
+align-items:start;}
+}

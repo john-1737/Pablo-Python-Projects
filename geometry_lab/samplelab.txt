@@ -1,0 +1,6 @@
+external_var.set(True)
+snap_var.set(False)
+c.create_line((12.0, 49.0, 62.0, 211.0), width=1, fill='black', tags=('line',))
+c.create_oval((-10.08329931972223, -41.08329931972223, 194.08329931972224, 163.08329931972224), width=1, fill='', tags=('circle',), outline='black')
+c.create_oval((170.0, 191.0, 174.0, 195.0), width=1, fill='green', tags=('point',), outline='green')
+c.create_line((96.0, 232.0, 175.0, 236.0), width=1, fill='red', tags=('guide',))

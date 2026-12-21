@@ -5,11 +5,11 @@ from tictactoe2 import main
 def simulate():
     simulations = sims.get()
     xm = xmove.get()
-    if xm == 'custom':
-        xm = resultx
+    # if xm == 'custom':
+    #     xm = resultx
     om = omove.get()
-    if om == 'custom':
-        om = resulto
+    # if om == 'custom':
+    #     om = resulto
     lbox.delete('0', 'end')
     left.grid()
     pbar.grid()
@@ -56,8 +56,8 @@ for i, j in enumerate(('Best move', 'Corner move', 'Side move', 'Center move', '
     Radiobutton(root, text=j, value=move_structures[j], variable=xmove).grid(column=0, row=i)
     Radiobutton(root, text=j, value=move_structures[j], variable=omove).grid(column=1, row=i)
 
-Radiobutton(root, text='Custom Algorithm', value='custom', variable=xmove, command=lambda:custom_move('x')).grid(column=0, row=6)
-Radiobutton(root, text='Custom Algorithm', value='custom', variable=omove, command=lambda:custom_move('o')).grid(column=1, row=6)
+# Radiobutton(root, text='Custom Algorithm', value='custom', variable=xmove, command=lambda:custom_move('x')).grid(column=0, row=6)
+# Radiobutton(root, text='Custom Algorithm', value='custom', variable=omove, command=lambda:custom_move('o')).grid(column=1, row=6)
 
 sims = IntVar()
 Label(root, text='Simulations: ').grid(column=0, row=8)

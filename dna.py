@@ -25,7 +25,6 @@ class nucleotides:
 screen = pg.display.set_mode((200, 400))
 pg.display.set_caption('DNA Animation')
 dna = pg.image.load('dna-strand.png').convert_alpha()
-
 dna_y = 400
 nucleotide_clock = 0
 clock = pg.time.Clock()

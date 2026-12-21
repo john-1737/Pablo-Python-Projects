@@ -81,6 +81,8 @@ def main():
     global win, wininp, shell_entry, entlbl, terminal_entry, output, inp, shell, editor, master, folder, files, listb, selfile, n, b1, b2, style
     master = tk.Tk()
     master.title('Editor')
+    f = ttk.Frame(master)
+    f.grid(sticky='nwes')
     win = tk.Toplevel(master)
     master.option_add('*tearoff', tk.FALSE)
     menubar = tk.Menu(master)
@@ -133,9 +135,9 @@ def main():
         theme_menu.add_command(label=i, command=lambda: style.theme_use(i))
     menu_settings.add_cascade(menu=theme_menu, label='Themes')
     menubar.add_cascade(menu=menu_settings, label='Settings')
-    n = ttk.Notebook(master)
-    editor = ttk.Frame(master)
-    shell = ttk.Frame(master)
+    n = ttk.Notebook(f)
+    editor = ttk.Frame(n)
+    shell = ttk.Frame(n)
     n.add(editor, text='Editor')
     n.add(shell, text='Python Shell')
     n.pack()
@@ -156,10 +158,10 @@ def main():
     output.tag_configure('right', justify=tk.RIGHT)
     output.grid(column=3, row=1, columnspan=3)
 
-    entlbl = ttk.Label(master, text='Enter commands for terminal')
+    entlbl = ttk.Label(f, text='Enter commands for terminal')
     entlbl.pack()
     terminal_var = tk.StringVar()
-    terminal_entry = ttk.Entry(master, textvariable=terminal_var, width=60)
+    terminal_entry = ttk.Entry(f, textvariable=terminal_var, width=60)
     terminal_entry.pack()
     terminal_entry.bind('<Return>', lambda evt:id.run_terminal(terminal_var, terminal_entry))
 
@@ -170,7 +172,7 @@ def main():
     shell_entry.insert('end', '>>> ', ('prompt',))
     shell_entry.bind('<Return>', lambda e:id.on_return(shell_entry))
 
-    file_manager = ttk.Frame(master)
+    file_manager = ttk.Frame(f)
     file_manager_labels = []
     n.add(file_manager, text='File Manager')
     folder = tk.StringVar(value=os.getcwd())

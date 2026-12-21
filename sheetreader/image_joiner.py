@@ -1,0 +1,10 @@
+from PIL import Image
+left = input('Enter the path for the left image: ')
+right = input('Enter the path for the right image: ')
+combined = input('Enter the path for the combined image: ')
+canvas = Image.new('RGBA', (32, 16))
+left = Image.open(left).convert('RGBA')
+right = Image.open(right).convert('RGBA')
+canvas.paste(left, (0, 0))
+canvas.paste(right, (16, 0))
+canvas.save(combined)

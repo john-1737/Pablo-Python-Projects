@@ -1,0 +1,3 @@
+external_var.set(False)
+snap_var.set(False)
+c.create_line((51.0, 75.0, 98.0, 165.0), width=1, fill='black', tags=('line',))
